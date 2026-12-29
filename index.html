@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice, Quotation &amp; Money Receipt Generator — Royal Technologies</title>
+    <meta name="description" content="Create professional A4 invoices, quotations, and money receipts in English or Bangla with BDT/USD/EUR/GBP/SAR/AED/INR support, Lakh/Crore words, logo upload, drafts, and PDF print.">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.royaltechbd.com/wp-content/uploads/2023/08/cropped-Logo-512-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.royaltechbd.com/wp-content/uploads/2023/08/cropped-Logo-512-180x180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header no-print">
+        <div class="container header-inner">
+            <a href="https://www.royaltechbd.com/" class="brand-link" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.royaltechbd.com/wp-content/uploads/2026/09/Royal-Technologies-Logo.png" alt="Royal Technologies" class="brand-logo">
+            </a>
+            <nav class="header-nav" aria-label="Primary">
+                <a href="https://www.royaltechbd.com/free-tools/" target="_blank" rel="noopener noreferrer">Free Tools</a>
+                <a href="https://github.com/Royal-Technologies/invoice-generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">🌙</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="hero no-print">
+            <span class="eyebrow">Business Utility &bull; Invoice &bull; Quotation &bull; Receipt</span>
+            <h1>Invoice &amp; Quotation Generator</h1>
+            <p class="subtitle">Create crisp, A4 print-ready Invoices (চালান), Quotations (কোটেশন), and Money Receipts (মানি রিসিট) in English or বাংলা — 100% private in your browser.</p>
+        </section>
+
+        <!-- Top Controls Bar -->
+        <section class="card toolbar-card no-print">
+            <div class="toolbar-row">
+                <div class="btn-group">
+                    <button type="button" class="pill active" data-mode="invoice">Invoice (চালান)</button>
+                    <button type="button" class="pill" data-mode="quotation">Quotation (কোটেশন)</button>
+                    <button type="button" class="pill" data-mode="receipt">Money Receipt (মানি রিসিট)</button>
+                </div>
+                <div class="btn-group">
+                    <select id="langSelect" class="select-input sm" aria-label="Document language">
+                        <option value="en">Language: English</option>
+                        <option value="bn">ভাষা: বাংলা</option>
+                    </select>
+                    <select id="currencySelect" class="select-input sm" aria-label="Currency">
+                        <option value="BDT">BDT (৳)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="SAR">SAR</option>
+                        <option value="AED">AED</option>
+                        <option value="INR">INR (₹)</option>
+                    </select>
+                    <select id="accentSelect" class="select-input sm" aria-label="Invoice theme color">
+                        <option value="blue">Royal Blue</option>
+                        <option value="emerald">Emerald</option>
+                        <option value="slate">Slate</option>
+                        <option value="indigo">Indigo</option>
+                    </select>
+                </div>
+            </div>
+            <div class="toolbar-row secondary">
+                <div class="btn-group">
+                    <button type="button" id="saveDraftBtn" class="btn btn-secondary btn-sm">💾 Save Draft</button>
+                    <select id="draftsSelect" class="select-input sm" aria-label="Load saved draft">
+                        <option value="">Load Saved Draft…</option>
+                    </select>
+                    <button type="button" id="deleteDraftBtn" class="btn btn-ghost btn-sm" title="Delete selected draft">🗑</button>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="exportJsonBtn" class="btn btn-ghost btn-sm">Export JSON</button>
+                    <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+                        Import JSON
+                        <input type="file" id="importJsonInput" accept="application/json" hidden>
+                    </label>
+                    <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Reset</button>
+                    <button type="button" id="printBtn" class="btn btn-primary btn-sm">🖨 Print / Save PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="workspace-grid">
+            <!-- EDITOR COLUMN -->
+            <section class="editor-col no-print">
+                <div class="card">
+                    <h2 class="section-title">Business &amp; Logo</h2>
+                    <div class="logo-row">
+                        <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+                            Upload Logo
+                            <input type="file" id="logoInput" accept="image/*" hidden>
+                        </label>
+                        <button type="button" id="clearLogoBtn" class="btn btn-ghost btn-sm" hidden>Remove Logo</button>
+                        <span class="muted small-note">Stored locally in your browser</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field span-2"><label for="bizName">Business Name</label><input id="bizName" class="text-input" placeholder="Royal Technologies"></div>
+                        <div class="field span-2"><label for="bizAddress">Address</label><input id="bizAddress" class="text-input" placeholder="Dhaka, Bangladesh"></div>
+                        <div class="field"><label for="bizPhone">Phone</label><input id="bizPhone" class="text-input" placeholder="+880 1XXX-XXXXXX"></div>
+                        <div class="field"><label for="bizEmail">Email</label><input id="bizEmail" class="text-input" placeholder="info@example.com"></div>
+                        <div class="field span-2"><label for="bizWeb">Website</label><input id="bizWeb" class="text-input" placeholder="https://www.royaltechbd.com"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title">Document Details &amp; Client</h2>
+                    <div class="form-grid">
+                        <div class="field"><label for="docNumber">Document #</label><input id="docNumber" class="text-input" value="INV-2026-001"></div>
+                        <div class="field">
+                            <label for="docStatus">Status</label>
+                            <select id="docStatus" class="select-input">
+                                <option value="UNPAID">UNPAID</option>
+                                <option value="PAID">PAID</option>
+                                <option value="PARTIAL">PARTIAL</option>
+                                <option value="DRAFT">DRAFT</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="issueDate">Issue Date</label><input type="date" id="issueDate" class="text-input"></div>
+                        <div class="field"><label for="dueDate">Due / Valid Until</label><input type="date" id="dueDate" class="text-input"></div>
+                        <div class="field span-2"><label for="clientName">Client Name / Company</label><input id="clientName" class="text-input" placeholder="ABC Corporation Ltd."></div>
+                        <div class="field span-2"><label for="clientAddress">Client Address</label><input id="clientAddress" class="text-input" placeholder="Gulshan, Dhaka"></div>
+                        <div class="field"><label for="clientPhone">Client Phone</label><input id="clientPhone" class="text-input" placeholder="+880 1XXX-XXXXXX"></div>
+                        <div class="field"><label for="clientEmail">Client Email</label><input id="clientEmail" class="text-input" placeholder="client@example.com"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-head">
+                        <h2 class="section-title" style="margin:0">Line Items</h2>
+                        <button type="button" id="addItemBtn" class="btn btn-secondary btn-sm">+ Add Row</button>
+                    </div>
+                    <div id="itemsEditor" class="items-editor"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title">Discount, Tax, Payment &amp; Notes</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="discountType">Discount Type</label>
+                            <select id="discountType" class="select-input">
+                                <option value="percent">Percent (%)</option>
+                                <option value="flat">Flat Amount</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="discountVal">Discount Value</label><input type="number" id="discountVal" class="text-input" value="0" min="0" step="any"></div>
+                        <div class="field"><label for="taxPct">Tax / VAT (%)</label><input type="number" id="taxPct" class="text-input" value="0" min="0" step="any"></div>
+                        <div class="field"><label for="shippingVal">Shipping / Other</label><input type="number" id="shippingVal" class="text-input" value="0" min="0" step="any"></div>
+                        <div class="field span-2"><label for="paidVal">Paid Amount (auto calculates Balance Due)</label><input type="number" id="paidVal" class="text-input" value="0" min="0" step="any"></div>
+                        <div class="field span-2"><label for="paymentMethod">Payment Method / Reference (optional)</label><input id="paymentMethod" class="text-input" placeholder="Bank Transfer / bKash / Cash"></div>
+                        <div class="field span-2"><label for="notesInput">Notes / Terms &amp; Conditions</label><textarea id="notesInput" class="text-input area" rows="3" placeholder="Thank you for your business!"></textarea></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE A4 PREVIEW COLUMN -->
+            <section class="preview-col">
+                <div id="a4Preview" class="a4-sheet theme-blue"></div>
+            </section>
+        </div>
+
+        <section class="info-grid no-print">
+            <article class="card info-card">
+                <h2>How It Works</h2>
+                <ol class="steps-list">
+                    <li>Pick your mode (<strong>Invoice</strong>, <strong>Quotation</strong>, or <strong>Money Receipt</strong>), language (<strong>English / বাংলা</strong>), currency, and accent color.</li>
+                    <li>Fill in business info, upload a logo, add client details, and insert line items with automatic discount, VAT/Tax, and Lakh/Crore amount in words.</li>
+                    <li>Click <strong>Print / Save PDF</strong> and choose <em>Save as PDF</em> for a clean A4 document with zero watermarks.</li>
+                </ol>
+            </article>
+            <article class="card info-card">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Are my invoices saved on any server?</summary>
+                        <p>No. Everything stays inside your browser. Saved drafts and uploaded logos are stored only in your device's <code>localStorage</code>.</p>
+                    </details>
+                    <details>
+                        <summary>Does Amount in Words support Lakh and Crore?</summary>
+                        <p>Yes! When currency is set to <code>BDT</code> or <code>INR</code>, numbers use South Asian <strong>Lakh / Crore</strong> (লক্ষ / কোটি) wording automatically in both English and বাংলা.</p>
+                    </details>
+                    <details>
+                        <summary>Can I back up and restore invoices later?</summary>
+                        <p>Yes. Use <strong>Export JSON</strong> to save a backup file and <strong>Import JSON</strong> anytime to reload and edit it.</p>
+                    </details>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer no-print">
+        <p>
+            Developed by <a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies</a>
+            &bull; <a href="https://www.royaltechbd.com/free-tools/" target="_blank" rel="noopener noreferrer">More Free Tools</a>
+            &bull; Open Source on <a href="https://github.com/Royal-Technologies/invoice-generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+    </footer>
+
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
